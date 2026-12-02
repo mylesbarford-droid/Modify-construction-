@@ -29,139 +29,6 @@
   #modify-job-api .api-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
   #modify-job-api .api-item{padding:13px;border:1px solid #39352b;border-radius:10px;margin:10px 0;background:#15171b}
   #modify-job-api .api-item small{color:#b8b5ac}
-  #modify-schedule{color:var(--ink,#17202b)}
-  #modify-schedule .schedule-card{background:#fff;border:1px solid #e3e7ec;border-radius:15px;padding:20px;box-shadow:0 4px 18px rgba(20,27,38,.04)}
-  #modify-schedule .schedule-toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:14px}
-  #modify-schedule .schedule-toolbar h2{font-size:24px;letter-spacing:-.6px;margin:0 0 5px;color:#151a22}
-  #modify-schedule .schedule-toolbar p{font-size:13px;color:#687386;margin:3px 0}
-  #modify-schedule #schedule-range{font-weight:700;color:#17202b;margin-top:8px}
-  #modify-schedule .calendar-date-heading{display:flex;flex-direction:column;gap:3px;margin:0 0 12px;padding:12px 14px;border:1px solid #f0d3bd;border-left:4px solid #f36b0b;border-radius:10px;background:#fff8f2}
-  #modify-schedule #calendar-month{font-size:19px;font-weight:800;line-height:1.2;color:#17202b;margin:0}
-  #modify-schedule #calendar-selected-day{font-size:13px;font-weight:650;color:#a94708;margin:0}
-  #modify-schedule .schedule-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-  #modify-schedule .schedule-actions button{border:1px solid #dce1e8;background:#fff;color:#202938;border-radius:9px;padding:10px 13px;font-weight:650;cursor:pointer}
-  #modify-schedule .schedule-actions button.primary{background:#f36b0b;border-color:#f36b0b;color:#fff}
-  #modify-schedule .schedule-actions button:hover{filter:brightness(.96)}
-  #modify-schedule .schedule-scroll{overflow:auto;border:1px solid #dce1e8;border-radius:12px;background:#fff}
-  #modify-schedule table{border-collapse:separate;border-spacing:0;width:100%;min-width:1050px;background:#fff}
-  #modify-schedule th,#modify-schedule td{border:0;border-right:1px solid #e0e4ea;border-bottom:1px solid #e0e4ea;padding:9px;vertical-align:top;text-align:left}
-  #modify-schedule thead th{height:62px;background:#25282d;color:#fff;font-size:13px;font-weight:750;text-align:center;white-space:nowrap}
-  #modify-schedule thead th:first-child{text-align:left;padding-left:16px}
-  #modify-schedule .worker-col{min-width:190px;width:190px;position:sticky;left:0;background:#fff;color:#18202b;z-index:1;font-weight:750;vertical-align:middle}
-  #modify-schedule thead .worker-col{background:#25282d;z-index:2;color:#fff}
-  #modify-schedule .worker-col small{display:block;color:#778294;font-size:11px;font-weight:500;margin-top:4px}
-  #modify-schedule .day-col{min-width:128px}
-  #modify-schedule tbody td{height:104px;background:#fff}
-  #modify-schedule tbody tr:nth-child(even) td{background:#fbfcfd}
-  #modify-schedule tbody tr:hover td{background:#fffaf6}
-  #modify-schedule .shift{display:block;width:100%;text-align:left;background:#fff0e4;border:1px solid #f8c49f;border-left:4px solid #f36b0b;border-radius:8px;padding:10px;margin:2px 0 6px;font-size:12px;cursor:pointer;color:#20242b;line-height:1.4}
-  #modify-schedule .shift:hover{background:#ffe4d1;border-color:#efaa79}
-  #modify-schedule .shift strong{display:block;color:#b84d08;font-size:13px;margin-bottom:4px}
-  #modify-schedule .empty-slot{display:block;width:100%;height:78px;background:transparent;border:1px dashed transparent;border-radius:8px;cursor:pointer}
-  #modify-schedule .empty-slot:hover,#modify-schedule .empty-slot:focus-visible{background:#fff8f3;border-color:#efb48c;outline:none}
-  #modify-schedule .schedule-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
-  #modify-schedule label{display:grid;gap:5px;color:#687386;font-size:12px}
-  #modify-schedule input,#modify-schedule select,#modify-schedule textarea{width:100%;padding:10px;border:1px solid #dce1e8;border-radius:8px;background:#fff;color:#17202b}
-  #modify-schedule .wide{grid-column:1/-1}
-  #modify-schedule #schedule-editor{margin-top:18px;background:#fbfcfd;border:1px solid #e0e4ea;border-radius:11px;padding:18px}
-  #modify-schedule #schedule-editor h3{margin:0 0 10px;font-size:16px}
-  #modify-schedule #schedule-editor .api-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
-  #modify-schedule #schedule-editor button{border:1px solid #dce1e8;background:#fff;color:#20242b;border-radius:8px;padding:9px 13px;cursor:pointer}
-  #modify-schedule #schedule-editor #sch-save{background:#f36b0b;border-color:#f36b0b;color:#fff}
-  #modify-schedule #schedule-message{color:#b84d08;font-size:13px;margin:8px 0}
-  #modify-schedule .calendar-month-grid{min-width:700px;table-layout:fixed}
-  #modify-schedule .calendar-month-grid th{height:42px}
-  #modify-schedule .calendar-month-grid td{height:112px;background:#fff;position:relative}
-  #modify-schedule .calendar-month-grid td.outside-month{background:#f5f6f8;color:#a4aab4}
-  #modify-schedule .calendar-month-grid .calendar-day-number{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;font-weight:650}
-  #modify-schedule .calendar-month-grid td.calendar-today .calendar-day-number{background:#f36b0b;color:#fff}
-  #modify-schedule .calendar-month-grid td.calendar-selected{background:#fff8f2;box-shadow:inset 0 0 0 2px #f36b0b}
-  #modify-schedule .calendar-hint{font-size:13px;color:#687386;margin:4px 0 12px}
-  #modify-schedule .calendar-month-grid td{padding:6px;vertical-align:top}
-  #modify-schedule .calendar-date-add{display:flex;align-items:center;justify-content:space-between;width:100%;border:0;background:transparent;color:#202938;padding:0 0 5px;text-align:left}
-  #modify-schedule .calendar-add-mark{font-size:10px;color:#b84d08}
-  #modify-schedule .calendar-assignment{display:block;width:100%;text-align:left;border:1px solid #f2c49f;border-left:3px solid #f36b0b;border-radius:6px;background:#fff4eb;color:#202938;padding:5px;margin:3px 0;font-size:10px;line-height:1.3;overflow-wrap:anywhere}
-  #modify-schedule .calendar-assignment strong,#modify-schedule .calendar-assignment span,#modify-schedule .calendar-assignment small{display:block}
-  #modify-schedule .calendar-assignment .calendar-note{margin-top:4px;padding-top:4px;border-top:1px solid #f2c49f;color:#68401f;font-size:11px;white-space:normal;overflow-wrap:anywhere}
-  #modify-schedule .calendar-assignment strong{color:#a94708;font-size:10px}
-  #modify-schedule #schedule-editor[hidden]{display:none}
-  #modify-schedule .schedule-form small{font-size:10px;color:#687386}
-  #modify-schedule .schedule-people{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:7px}
-  #modify-schedule .schedule-person{display:flex;align-items:center;gap:9px;padding:10px;border:1px solid #dce1e8;border-radius:8px;background:#fff;color:#202938!important;font-size:13px!important;cursor:pointer}
-  #modify-schedule .schedule-person input{width:18px;height:18px;accent-color:#f36b0b}
-  #modify-schedule .schedule-person small{display:block;font-size:10px;color:#687386}
-  #modify-schedule .schedule-help{display:block;margin-top:6px;color:#687386}
-  #modify-schedule .schedule-repeat{padding:13px;margin:12px 0 0;background:#f8fafc;border:1px solid #e0e4ea;border-radius:10px}
-  #modify-schedule .schedule-repeat h4{margin:0 0 4px;color:#202938;font-size:14px}
-  #modify-schedule .schedule-repeat>p{margin:0 0 10px;color:#687386;font-size:12px}
-  #modify-schedule .schedule-weekdays{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
-  #modify-schedule .schedule-weekday{display:flex!important;align-items:center;gap:6px;padding:9px 7px;border:1px solid #dce1e8;border-radius:8px;background:#fff;color:#202938!important;font-size:12px!important;cursor:pointer}
-  #modify-schedule .schedule-weekday input{width:16px;height:16px;margin:0;accent-color:#f36b0b}
-  #modify-schedule .schedule-weekday:has(input:checked){background:#fff4eb;border-color:#f36b0b}
-  #modify-schedule .schedule-until{display:flex!important;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;color:#202938!important;font-weight:600}
-  #modify-schedule .schedule-until input{max-width:190px}
-  #modify-schedule .schedule-details{margin-top:14px;padding:14px;background:#fff;border:1px solid #e0e4ea;border-radius:10px}
-  #modify-schedule .schedule-details h4{margin:0 0 10px;color:#202938;font-size:15px}
-  #modify-schedule .schedule-extra{margin-top:0}
-  #modify-schedule .schedule-notes textarea{min-height:104px;resize:vertical;font:inherit;line-height:1.45}
-  #modify-schedule .schedule-notes small{font-size:12px;color:#687386;line-height:1.4}
-  #modify-schedule .schedule-person:has(input:checked){border-color:#f36b0b;background:#fff4eb;box-shadow:inset 0 0 0 1px #f36b0b}
-  #modify-schedule .schedule-person span{line-height:1.35}
-  #modify-schedule #schedule-editor{scroll-margin-top:18px}
-  #modify-schedule #schedule-editor .api-actions{position:sticky;bottom:0;background:#fbfcfd;padding:10px 0 0}
-  #modify-schedule #sch-save{font-weight:700;padding:11px 18px}
-  .dashboard-shifts{margin-top:17px}
-  .dashboard-shifts-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
-  .dashboard-shifts-head h2{margin:0;font-size:18px}
-  .dashboard-shifts-head p{margin:4px 0 0;color:#687386;font-size:12px}
-  .dashboard-shifts-head button{border:1px solid #f36b0b;color:#b84d08;background:#fff;border-radius:8px;padding:8px 12px}
-  .dashboard-shift{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid #edf0f3}
-  .dashboard-shift-date{min-width:76px;font-weight:700;font-size:12px}
-  .dashboard-shift-info{display:grid;gap:3px;flex:1;min-width:0}
-  .dashboard-shift-info strong{font-size:13px}
-  .dashboard-shift-info span{font-size:12px;color:#687386;overflow-wrap:anywhere}
-  .dashboard-shift-info .dashboard-shift-notes{display:block;padding:6px 8px;margin-top:3px;border-radius:6px;background:#fff4eb;color:#68401f;font-size:12px;line-height:1.4;white-space:pre-wrap;overflow-wrap:anywhere}
-  .dashboard-shift>small{font-size:11px;color:#687386}
-  @media(max-width:600px){#modify-schedule .schedule-people{grid-template-columns:1fr}}
-
-  @media(max-width:700px){#modify-schedule .calendar-month-grid{min-width:0;width:100%;table-layout:fixed}#modify-schedule .calendar-month-grid th{height:32px;padding:3px 1px;font-size:0;white-space:nowrap}#modify-schedule .calendar-month-grid th:nth-child(1):after{content:"Mo"}#modify-schedule .calendar-month-grid th:nth-child(2):after{content:"Tu"}#modify-schedule .calendar-month-grid th:nth-child(3):after{content:"We"}#modify-schedule .calendar-month-grid th:nth-child(4):after{content:"Th"}#modify-schedule .calendar-month-grid th:nth-child(5):after{content:"Fr"}#modify-schedule .calendar-month-grid th:nth-child(6):after{content:"Sa"}#modify-schedule .calendar-month-grid th:nth-child(7):after{content:"Su"}#modify-schedule .calendar-month-grid th:after{font-size:11px;font-weight:700}#modify-schedule .calendar-month-grid td{height:72px;padding:3px 2px;vertical-align:top}#modify-schedule .calendar-month-grid .calendar-day-number{width:24px;height:24px;font-size:12px}
-  #modify-schedule .calendar-date-heading{margin:0 0 10px;padding:10px 12px}
-  #modify-schedule #calendar-month{font-size:18px}
-  #modify-schedule #calendar-selected-day{font-size:12px}#modify-schedule .schedule-scroll{width:100%;max-width:100%;overflow-x:hidden}#modify-schedule .calendar-date-add{justify-content:center;padding:0 0 2px}#modify-schedule .calendar-add-mark{display:none}#modify-schedule .calendar-assignment{padding:3px 2px;margin:2px 0;border-left-width:2px;border-radius:4px;font-size:9px;line-height:1.15}#modify-schedule .calendar-assignment strong{font-size:9px;line-height:1.15}#modify-schedule .calendar-assignment span,#modify-schedule .calendar-assignment small,#modify-schedule .calendar-assignment .calendar-note{display:none}#modify-schedule #schedule-editor{padding:12px}#modify-schedule .schedule-weekdays{grid-template-columns:repeat(2,minmax(0,1fr))}#modify-schedule .schedule-until{align-items:flex-start;flex-direction:column;gap:6px}#modify-schedule .schedule-until input{max-width:none}}
-  @media(max-width:700px){#modify-schedule .schedule-form{grid-template-columns:1fr}#modify-schedule .wide{grid-column:auto}#modify-schedule .schedule-card{padding:12px}#modify-schedule .schedule-toolbar h2{font-size:20px}#modify-schedule .schedule-actions button{padding:9px 10px}}
-  @media(max-width:600px){#modify-staff-panel .staffgrid,#modify-job-api .api-grid{grid-template-columns:1fr}#modify-job-api .api-wide{grid-column:auto}#modify-staff-panel{inset:3% 3%}}
-
-  @media(max-width:700px){
-    #modify-schedule .schedule-scroll{overflow:visible;border:0;border-radius:0}
-    #modify-schedule .calendar-month-grid{display:table!important;width:100%!important;min-width:0!important;max-width:100%!important;table-layout:fixed!important;border-collapse:collapse!important;border-spacing:0!important}
-    #modify-schedule .calendar-month-grid thead{display:table-header-group!important}
-    #modify-schedule .calendar-month-grid tbody{display:table-row-group!important}
-    #modify-schedule .calendar-month-grid tr{display:table-row!important}
-    #modify-schedule .calendar-month-grid th,#modify-schedule .calendar-month-grid td{display:table-cell!important;width:14.2857%!important;min-width:0!important;max-width:14.2857%!important;box-sizing:border-box!important;border:1px solid #dce1e8!important}
-    #modify-schedule .calendar-month-grid th{height:34px!important;background:#25282d!important;color:#fff!important;text-align:center!important}
-    #modify-schedule .calendar-month-grid td{height:62px!important;padding:3px 2px!important;vertical-align:top!important;background:#fff!important}
-    #modify-schedule .calendar-month-grid td.calendar-empty{background:#f7f8fa!important}
-    #modify-schedule .calendar-month-grid td.outside-month{background:#f1f3f6!important;color:#9aa2ad!important}
-    #modify-schedule .calendar-month-grid .calendar-date-add{display:flex!important;justify-content:center!important;align-items:center!important;width:100%!important;min-width:0!important}
-    #modify-schedule .calendar-month-grid .calendar-day-number{display:inline-grid!important;width:24px!important;height:24px!important;font-size:12px!important;font-weight:800!important}
-    #modify-schedule .calendar-month-grid td.calendar-today .calendar-day-number{background:#f36b0b!important;color:#fff!important;border-radius:50%!important}
-    #modify-schedule .calendar-month-grid td.calendar-selected{background:#fff2e8!important;box-shadow:inset 0 0 0 2px #f36b0b!important}
-  }
-  @media(max-width:700px){
-    #modify-schedule .schedule-scroll{background:#f2f3f5!important;padding:3px!important;border:1px solid #d8dce2!important;border-radius:10px!important}
-    #modify-schedule .calendar-month-grid{background:#eef0f3!important}
-    #modify-schedule .calendar-month-grid th{height:29px!important;background:#343941!important;color:#f7f8fa!important;border:2px solid #eef0f3!important;font-size:10px!important;letter-spacing:.02em!important}
-    #modify-schedule .calendar-month-grid td{height:54px!important;padding:2px!important;background:#f7f7f5!important;border:2px solid #eef0f3!important;border-radius:7px!important}
-    #modify-schedule .calendar-month-grid td:nth-child(6),#modify-schedule .calendar-month-grid td:nth-child(7){background:#f0f1f2!important}
-    #modify-schedule .calendar-month-grid td.calendar-empty{background:#e9ebee!important}
-    #modify-schedule .calendar-month-grid .calendar-day-number{width:19px!important;height:19px!important;background:#e5e8ec!important;color:#303640!important;border-radius:6px!important;font-size:10px!important}
-    #modify-schedule .calendar-month-grid td.calendar-today .calendar-day-number{background:#f36b0b!important;color:white!important}
-    #modify-schedule .calendar-month-grid td.calendar-selected{background:#fff0e4!important;box-shadow:inset 0 0 0 2px #f36b0b!important}
-    #modify-schedule .calendar-assignment{background:#fce6d5!important;color:#713b18!important;border:0!important;border-left:3px solid #ed792b!important;border-radius:5px!important;padding:3px!important;margin:2px 0!important;max-width:100%!important;overflow:hidden!important;font-size:8px!important;line-height:1.05!important}
-    #modify-schedule .calendar-assignment strong{display:block!important;font-size:8px!important;line-height:1.1!important;white-space:normal!important;overflow-wrap:anywhere!important}
-    #modify-schedule .calendar-date-add{min-height:21px!important}
-  }
-  @media(max-width:700px){#modify-schedule .calendar-month-grid th{color:transparent!important;font-size:0!important}#modify-schedule .calendar-month-grid th:after{color:#f7f8fa!important;font-size:11px!important;visibility:visible!important}}
   `;
   const style=document.createElement("style");style.textContent=css;document.head.appendChild(style);
   const cover=document.createElement("div");cover.id="modify-auth-cover";cover.innerHTML='<div class="authbox"><img class="auth-logo" src="/logo.svg" alt="MODIFY Construction"><p>Choose your name to open the company app.</p><div id="modify-login-names"></div><div id="modify-auth-error" role="alert"></div></div>';
@@ -357,7 +224,7 @@
     try{await load()}catch(e){$("#ot-history").textContent="Could not load overtime: "+e.message}
   }
   window.renderOvertimeTracker=renderOvertimeTracker;
-  document.addEventListener("click",e=>{const b=e.target.closest('#nav button[data-page="OT Tracker"]');if(!b)return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();document.querySelectorAll("#nav button").forEach(x=>x.classList.toggle("active",x===b));$("#sidebar")?.classList.remove("open");window.current="OT Tracker";renderOvertimeTracker()},true);
+  document.addEventListener("click",e=>{const b=e.target.closest('#nav button[data-page="OT Tracker"]');if(!b)return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();document.querySelectorAll("#nav button").forEach(x=>x.classList.toggle("active",x===b));$("#sidebar")?.classList.remove("open");window.current="OT Tracker";try{sessionStorage.setItem("modifyLastWorkspacePage","OT Tracker")}catch{}renderOvertimeTracker()},true);
 function jobsOptions(jobs){return (jobs||[]).map(j=>{const n=String(j.job_number||"");const name=String(j.project_name||"");return '<option value="'+esc(n)+'">'+esc(n+" — "+name)+'</option>'}).join("")}
   async function renderJobUpdates(jobFilter=null){
     const body=$("#pagebody");if(!body)return;
