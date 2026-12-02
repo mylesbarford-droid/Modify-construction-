@@ -302,6 +302,35 @@ async function handleApi(request, env) {
     const linkedRecords=(moduleRows.results||[]).filter(row=>can(session.role,(modulePermission[row.module_name]||"unknown")+":read")).map(row=>({module:row.module_name,id:row.record_id,record:JSON.parse(row.payload),updatedAt:row.updated_at}));
     return json({job,updates:updates.results||[],assignments:assignments.results||[],records:linkedRecords});
   }
+  // Overtime submissions: staff may submit and view their own entries; only directors (administrator role) can review.
+  if (url.pathname === "/api/overtime" && request.method === "GET") {
+    const rows = session.role === "administrator"
+      ? await env.DB.prepare("SELECT m.record_id,m.job_number,m.payload,m.created_at,m.updated_at,u.full_name AS creator_name FROM module_records m LEFT JOIN users u ON u.id=m.created_by WHERE m.module_name='overtime' ORDER BY m.created_at DESC LIMIT 2000").all()
+      : await env.DB.prepare("SELECT m.record_id,m.job_number,m.payload,m.created_at,m.updated_at,u.full_name AS creator_name FROM module_records m LEFT JOIN users u ON u.id=m.created_by WHERE m.module_name='overtime' AND m.created_by=? ORDER BY m.created_at DESC LIMIT 500").bind(session.user_id).all();
+    return json({records:(rows.results||[]).map(row=>({id:row.record_id,jobNumber:row.job_number,record:JSON.parse(row.payload),createdAt:row.created_at,updatedAt:row.updated_at,createdBy:row.creator_name}))});
+  }
+  if (url.pathname === "/api/overtime" && request.method === "POST") {
+    const input=await body(request),date=String(input?.date||""),jobNumber=String(input?.jobNumber||"").trim(),hours=Number(input?.hours),reason=String(input?.reason||"").trim();
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!jobNumber||!Number.isFinite(hours)||hours<=0||hours>24||!reason||reason.length>2000)return json({error:"Enter a valid date, job, overtime amount (up to 24 hours) and reason."},400);
+    const job=await env.DB.prepare("SELECT project_name FROM jobs WHERE job_number=?").bind(jobNumber).first();
+    if(!job)return json({error:"Choose a job from the shared Jobs & Sites register."},400);
+    const id="ot-"+randomToken(16),now=Math.floor(Date.now()/1000),record={type:"overtime_entry",date,jobNumber,jobName:job.project_name,hours,reason,workerName:session.full_name,status:"pending",submittedAt:now};
+    await env.DB.prepare("INSERT INTO module_records (module_name,record_id,job_number,payload,created_by,updated_by,created_at,updated_at) VALUES ('overtime',?,?,?,?,?,?,?)").bind(id,jobNumber,JSON.stringify(record),session.user_id,session.user_id,now,now).run();
+    await audit(env,session,"overtime_submitted",jobNumber+":"+hours);
+    return json({ok:true,id,status:"pending"},201);
+  }
+  const overtimeReview=url.pathname.match(/^\/api\/overtime\/([^/]+)\/review$/);
+  if(overtimeReview&&request.method==="POST"){
+    if(session.role!=="administrator")return json({error:"Only a director can approve or reject overtime."},403);
+    const id=decodeURIComponent(overtimeReview[1]),input=await body(request),decision=String(input?.decision||"");
+    if(!["approved","rejected"].includes(decision))return json({error:"Choose approve or reject."},400);
+    const row=await env.DB.prepare("SELECT payload FROM module_records WHERE module_name='overtime' AND record_id=?").bind(id).first();
+    if(!row)return json({error:"Overtime entry not found."},404);
+    const record=JSON.parse(row.payload);if(record.status!=="pending")return json({error:"This overtime entry has already been reviewed."},409);
+    record.status=decision;record.reviewNote=String(input.note||"").trim().slice(0,1000);record.reviewedBy=session.full_name;record.reviewedAt=Math.floor(Date.now()/1000);
+    await env.DB.prepare("UPDATE module_records SET payload=?,updated_by=?,updated_at=? WHERE module_name='overtime' AND record_id=?").bind(JSON.stringify(record),session.user_id,record.reviewedAt,id).run();
+    await audit(env,session,"overtime_"+decision,id);return json({ok:true,status:decision});
+  }
   // Shared operational registers. Each record remains attached to its job number where supplied.
   const moduleRoute = url.pathname.match(/^\/api\/modules\/([a-z_]+)\/records(?:\/([^/]+))?$/);
   if (moduleRoute) {
