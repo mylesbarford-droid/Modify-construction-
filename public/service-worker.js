@@ -1,5 +1,5 @@
-const CACHE_NAME = "modify-app-shell-v42";
-const APP_SHELL = ["/", "/manifest.webmanifest", "/logo.svg", "/icons/modify.svg", "/shared-app.js?v=154"];
+const CACHE_NAME = "modify-app-shell-v43";
+const APP_SHELL = ["/", "/manifest.webmanifest", "/logo.svg", "/icons/modify.svg", "/shared-app.js?v=155"];
 
 self.addEventListener("install", event => {
   event.waitUntil((async () => {
