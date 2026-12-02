@@ -279,7 +279,7 @@ html,body{min-height:100%;height:auto!important;overflow-y:auto!important;oversc
     <button data-page="Plant & Equipment"><span class="ico">⚙</span>Plant & Equipment</button>
     <button data-page="Vehicles"><span class="ico">▰</span>Vehicles</button>
     <button data-page="Workforce"><span class="ico">♙</span>Workforce</button>
-    <button data-page="Workforce Job Calendar"><span class="ico">▦</span>Schedule</button>
+    <button data-page="OT Tracker"><span class="ico">⏱</span>OT Tracker</button>
     <button data-page="Health & Safety"><span class="ico">✚</span>Health & Safety</button>
     <button data-page="Documents"><span class="ico">▤</span>Documents</button>
     <button data-page="Suppliers & Materials"><span class="ico">▧</span>Suppliers & Materials</button>
@@ -742,7 +742,7 @@ renderV2();
    var side=document.getElementById("sidebar");if(side)side.classList.remove("open");
    var heading=document.getElementById("title");if(heading)heading.textContent=page==="Dashboard"?"Management overview":page;
    var crumb=document.getElementById("crumb");if(crumb)crumb.textContent=page;
-   if(page==="Documents"&&typeof window.renderDocumentsStandalone==="function"){window.renderDocumentsStandalone();return} if(page==="Workforce Job Calendar"&&typeof window.renderWorkforceSchedule==="function"){window.renderWorkforceSchedule();return} if(page==="Money"||page==="Job Updates"){if(typeof window.renderV2==="function"){window.renderV2();return}}
+   if(page==="Documents"&&typeof window.renderDocumentsStandalone==="function"){window.renderDocumentsStandalone();return} if(page==="OT Tracker"&&typeof window.renderOvertimeTracker==="function"){window.renderOvertimeTracker();return} if(page==="Money"||page==="Job Updates"){if(typeof window.renderV2==="function"){window.renderV2();return}}
    if(page==="Workforce"){
     var people=(records&&Array.isArray(records.Workforce)?records.Workforce:[]);
     var pb=document.getElementById("pagebody");
